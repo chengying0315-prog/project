@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>烘培工坊</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <button class="menu">&#9776;</button>
+        <h1>烘培工坊</h1>
+        <nav>
+            <ul>
+                <li><a href="#">最新消息</a></li>
+                <li><a href="#">關於我們</a></li>
+                <li><a href="#">門市據點</a></li>
+                <li><a href="#">會員專區</a></li>     
+                <!-- 👇 新增三位同學網頁連結 -->
+                <li><a href="classmate1.html" target="_blank">同學A</a></li>
+                <li><a href="classmate2.html" target="_blank">同學B</a></li>
+                <li><a href="classmate3.html" target="_blank">同學C</a></li>
+            </ul>
+        </nav>  
+    </header>   
+
+    <main>
+
+        <section class="news">
+            <h2>健康穀物麵包新鮮出爐！</h2>
+            <p>亞麻的細語、葵花的微風，每一口都是自然的敘事</p>
+            <p><a href="#">瞭解更多</a></p>
+        </section>
+
+        <section class="slogan">
+            <blockquote>" 嚴選天然食材，精湛匠心烘培，<br>讓幸福在每口麵包中的香氣中蔓延 "</blockquote>
+        </section>
+        
+        <section class="shop">
+            <img src="images/shop.png" alt="烘培工坊大安店">
+            <div class="info">
+                <h2>8月1日大安旗艦店隆重開張！</h2>
+                <p>享受花園庭院的悠閒時光，內用座位區美食相伴，<br>
+                即日起來店消費加 LINE 好友可獲精緻小點心，等您一同品味！</p>
+            </div>
+        </section>
+
+        <section class="product">
+            <div>
+                <img src="images/p1.png" alt="巴黎風法國土司">
+                <h3>巴黎風法國土司</h3>
+                <p>外皮金黃酥脆，內質鬆軟<br>讓您體驗法式浪漫的味覺享受</p>
+            </div>
+            <div>
+                <img src="images/p2.png" alt="皇家奶油可頌麵包">
+                <h3>皇家奶油可頌麵包</h3>
+                <p>酥脆口感搭配奶油的濃郁香氣<br>品嘗簡單而純粹的美味</p>
+            </div>
+            <div>
+                <img src="images/p3.png" alt="健康營養全麥土司">
+                <h3>健康營養全麥土司</h3>
+                <p>全麥製成，口感柔韌紮實<br>天然養分健康首選</p>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <p>歡迎訂閱烘培工坊電子報，可不定期收到限定優惠喔！</p>
+            <form>
+                <input type="email" placeholder="請輸入您的 Email" required>
+                <button type="submit">送出</button>
+            </form>
+        </section>
+
+        <!-- 📊 麵包銷售量長條圖 -->
+        <section class="chart">
+            <h2>2025上半年麵包銷售量統計</h2>
+            <div class="chart-container">
+                <canvas id="breadChart"></canvas>
+            </div>
+        </section>
+
+        <!-- 🎬 影片區塊 -->
+        <section class="video">
+            <h2>🎥 烘培工坊 精選影片</h2>
+            <div class="video-container">
+                <iframe width="800" height="450"
+                    src="https://www.youtube.com/embed/Fq6_ifog7oQ"
+                    title="YOASOBI - 夜に駆ける (Drum Cover)"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Copyright © 2025 烘培工坊 All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const breadMonths = ['1月', '2月', '3月', '4月', '5月', '6月'];
+        const breadSales = [120, 150, 180, 200, 250, 300];
+
+        const ctx = document.getElementById('breadChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: breadMonths,
+                datasets: [{
+                    label: '銷售量（個）',
+                    data: breadSales,
+                    backgroundColor: 'rgba(218, 165, 32, 0.7)',
+                    borderColor: 'rgba(139, 69, 19, 1)',
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: '銷售數量（個）' } },
+                    x: { title: { display: true, text: '月份' } }
+                },
+                plugins: {
+                    legend: { display: true, position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => `${context.parsed.y} 個`
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
